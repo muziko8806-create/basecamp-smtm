@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8">
+<style>
+*{margin:0;box-sizing:border-box}
+body{width:1080px;background:#F7F3EA;font-family:Pretendard,"Noto Sans CJK KR","Apple SD Gothic Neo",sans-serif;color:#1B2333;word-break:keep-all}
+.top{height:600px;background:#0F1E3A;color:#F7F3EA;position:relative;padding:90px 88px 0;overflow:hidden}
+.ey{font-size:22px;letter-spacing:.42em;color:#8FA9CC;font-weight:600}
+.rule{width:56px;height:3px;background:#3A6EA5;margin:34px 0}
+h1{font-size:92px;line-height:1.12;font-weight:800;letter-spacing:-.03em}
+h1 em{font-style:normal;color:#9FC1E6}
+.date{position:absolute;top:90px;right:88px;text-align:right}
+.date b{display:block;font-size:120px;line-height:.9;font-weight:200;letter-spacing:-.04em}
+.date span{font-size:24px;color:#8FA9CC;letter-spacing:.12em}
+.sky{position:absolute;left:0;bottom:0;width:100%;height:190px}
+.chips{display:flex;gap:12px;margin-top:40px}
+.chips span{border:1px solid #3B4E73;border-radius:99px;padding:9px 22px;font-size:24px;color:#D5DEEA}
+.body{padding:56px 88px 0;display:grid;grid-template-columns:1fr 330px;gap:56px}
+.lab{font-size:20px;letter-spacing:.3em;color:#3A6EA5;font-weight:700;margin-bottom:26px}
+.tl{position:relative}
+.tl:before{content:"";position:absolute;left:131px;top:14px;bottom:14px;width:2px;background:#DDD5C3}
+.row{display:grid;grid-template-columns:110px 44px 1fr;align-items:start;margin-bottom:26px}
+.row time{font-size:27px;font-weight:700;color:#0F1E3A;text-align:right;padding-right:6px;font-variant-numeric:tabular-nums}
+.dot{width:16px;height:16px;border-radius:50%;background:#F7F3EA;border:3px solid #0F1E3A;margin:9px 0 0 6px;position:relative;z-index:1}
+.row.boat .dot{background:#3A6EA5;border-color:#3A6EA5}
+.row h3{font-size:29px;font-weight:700;color:#0F1E3A;line-height:1.3}
+.row p{font-size:21px;color:#6B7280;margin-top:3px}
+.row.boat h3{color:#2F5F94}
+.side .box{background:#fff;border:1px solid #E2DCCD;padding:30px 28px;margin-bottom:24px}
+.route div{font-size:23px;font-weight:600;color:#0F1E3A;padding:9px 0;display:flex;gap:14px;align-items:center}
+.route div i{font-style:normal;width:30px;height:30px;border-radius:50%;background:#0F1E3A;color:#F7F3EA;font-size:16px;display:grid;place-items:center;flex:none}
+.route div.w i{background:#3A6EA5}
+.route .ln{font-size:17px;color:#3A6EA5;padding:0 0 0 44px;font-weight:500}
+.warn{background:#0F1E3A!important;border:none!important;color:#F7F3EA}
+.warn h4{font-size:24px;margin-bottom:14px;color:#F2C9C3}
+.warn li{font-size:20px;list-style:none;padding:7px 0;border-top:1px solid #2A3B5E;line-height:1.4}
+.bring li{font-size:21px;list-style:none;padding:6px 0;color:#1B2333}
+.bring li:before{content:"";display:inline-block;width:14px;height:14px;border:2px solid #3A6EA5;margin-right:12px;vertical-align:-1px}
+.foot{position:absolute;left:88px;right:88px;bottom:56px;display:flex;justify-content:space-between;border-top:1px solid #DDD5C3;padding-top:22px;font-size:19px;color:#8A8577}
+@font-face{font-family:GB;src:url(fonts/gowun-batang-korean-400-normal.woff2)}@font-face{font-family:GB;src:url(fonts/gowun-batang-latin-400-normal.woff2)}
+@font-face{font-family:GB;font-weight:700;src:url(fonts/gowun-batang-korean-700-normal.woff2)}@font-face{font-family:GB;font-weight:700;src:url(fonts/gowun-batang-latin-700-normal.woff2)}
+@font-face{font-family:Pretendard;font-weight:400;src:url(fonts/Pretendard-Regular.woff2)}@font-face{font-family:Pretendard;font-weight:500;src:url(fonts/Pretendard-Medium.woff2)}@font-face{font-family:Pretendard;font-weight:600;src:url(fonts/Pretendard-SemiBold.woff2)}@font-face{font-family:Pretendard;font-weight:700;src:url(fonts/Pretendard-Bold.woff2)}
+h1,.date b,.row h3,.warn h4,.route div{font-family:GB,serif}
+h1{font-weight:700;font-size:96px;letter-spacing:-.02em;line-height:1.18}
+.date b{font-weight:400;font-size:116px;letter-spacing:-.02em}
+.row h3{font-size:30px}
+.chips{position:relative;z-index:2}.chips span{background:#0F1E3A}</style><style>
+.page{width:1080px;height:1920px;position:relative;overflow:hidden;background:#F7F3EA}
+.pg{position:absolute;right:88px;bottom:56px;font-size:19px;color:#8A8577}
+.foot{bottom:56px}
+.mini{background:#0F1E3A;color:#F7F3EA;padding:70px 88px 56px}
+.mini .ey{font-size:20px}
+.mini h2{font-family:GB,serif;font-size:64px;font-weight:700;margin-top:22px;line-height:1.2}
+.mini p{color:#9FB8D6;font-size:24px;margin-top:14px}
+.stops{padding:44px 88px 0}
+.stop{display:grid;grid-template-columns:150px 1fr;gap:28px;padding:26px 0;border-bottom:1px solid #DDD5C3}
+.stop .t{font-size:30px;font-weight:700;color:#0F1E3A;font-variant-numeric:tabular-nums;line-height:1.2}
+.stop .t small{display:block;font-size:19px;color:#3A6EA5;font-weight:600;margin-top:8px}
+.stop h3{font-family:GB,serif;font-size:34px;color:#0F1E3A;margin-bottom:10px}
+.stop ul{list-style:none;font-size:21px;color:#3B4352;line-height:1.55}
+.stop li:before{content:"■";color:#3A6EA5;font-size:12px;margin-right:10px;vertical-align:3px}
+.stop li.q{color:#9A2F23}
+.stop li.q:before{color:#C0473A}
+.sec{padding:40px 88px 0}
+.sec .lab{margin-bottom:18px}
+table{width:100%;border-collapse:collapse;font-size:23px;background:#fff;border:1px solid #E2DCCD}
+td,th{padding:16px 22px;border-bottom:1px solid #EEE8DA;text-align:left}
+th{background:#0F1E3A;color:#F7F3EA;font-weight:600;font-size:20px}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.sum td{font-weight:700;color:#2F5F94;font-size:26px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.ck li{list-style:none;font-size:22px;padding:13px 0;border-bottom:1px solid #EEE8DA;line-height:1.4}
+.ck li:before{content:"";display:inline-block;width:18px;height:18px;border:2px solid #3A6EA5;margin-right:14px;vertical-align:-2px}
+.ck li small{display:block;color:#8A8577;font-size:18px;margin-left:36px}
+.plan{background:#0F1E3A;color:#F7F3EA;padding:28px 32px;font-size:21px;line-height:1.6}
+.plan b{color:#F2C9C3;font-family:GB,serif;font-size:25px;display:block;margin-bottom:8px}
+</style><style>@font-face{font-family:GD;src:url(fonts/gowun-dodum-korean-400-normal.woff2)}@font-face{font-family:GD;src:url(fonts/gowun-dodum-latin-400-normal.woff2)}
+body,h1,.date b,.row h3,.warn h4,.route div,.mini h2,.stop h3,.plan b,.stop ul,.ck li,table,.chips span,.row p,.foot,.bring li,.warn li,.mini p{font-family:GD,Pretendard,sans-serif}
+h1,.mini h2,.row h3,.stop h3,.warn h4,.plan b,.route div{font-weight:400}
+h1{font-size:94px;letter-spacing:-.03em}.date b{font-weight:400;letter-spacing:-.03em}
+.row h3,.stop h3{color:#0F1E3A}.row.boat h3{color:#2F5F94}
+.ey,.lab{font-family:Pretendard,sans-serif}.tag{font-size:22px;color:#3A6EA5;margin:-4px 0 10px}.ey{letter-spacing:.25em}.lab{letter-spacing:.15em}
+.stop{padding:16px 0}.stops{padding-top:28px}.stop ul{font-size:20px;line-height:1.5}.stop h3{margin-bottom:6px}#p1 h1{font-size:80px}</style></head><body><div class="page" id="p1"><div class="top">
+<div class="ey">북한강 가족 나들이</div><div class="date"><b>11.29</b><span>2026년 · 일요일</span></div><div class="rule"></div>
+<h1>두 강이 만나는 곳,<br><em>느긋한 일요일</em></h1>
+<div class="chips"><span>성인 4인</span><span>구리 출발</span><span>강변 드라이브</span></div><svg class="sky" viewBox="0 0 1080 190" preserveAspectRatio="none">
+    <path fill="#1A2D52" d="M0 120 L160 95 L300 110 L460 80 L620 105 L780 85 L940 108 L1080 90 V190 H0Z"/>
+    <path fill="#3A6EA5" opacity=".5" d="M0 150c120-12 240 12 360 0s240-12 360 0 240 12 360 0v40H0z"/>
+    <path fill="#F7F3EA" d="M0 168c135-9 270 9 405 0s270-9 405 0 180 6 270 0v22H0z"/>
+  </svg></div>
+<div class="body"><div><div class="lab">하루의 순서</div><div class="tl">
+<div class="row"><time>10:00</time><div class="dot"></div><div><h3>집 출발</h3><p>구리 · 남양주 방향 강변길</p></div></div>
+<div class="row boat"><time>10:40</time><div class="dot"></div><div><h3>수종사</h3><p>산사에서 내려다보는 북한강</p></div></div>
+<div class="row"><time>12:00</time><div class="dot"></div><div><h3>물의 정원</h3><p>강가 산책</p></div></div>
+<div class="row"><time>13:00</time><div class="dot"></div><div><h3>모도리 점심</h3><p>한강 뷰 일식 코스</p></div></div>
+<div class="row"><time>14:40</time><div class="dot"></div><div><h3>카페 로이테</h3><p>북한강을 보며 쉬어 가기</p></div></div>
+<div class="row boat"><time>16:20</time><div class="dot"></div><div><h3>두물머리</h3><p>해 질 녘 두 강이 만나는 곳</p></div></div>
+<div class="row"><time>17:10</time><div class="dot"></div><div><h3>귀가 출발</h3><p>저녁 전 구리 도착</p></div></div>
+</div></div><div class="side"><div class="lab">취향 한눈에</div>
+<div class="box route"><div class="w"><i>1</i>아버지 · 자연</div><div class="ln">수종사 · 물의 정원 · 두물머리</div><div><i>2</i>어머니 · 드라이브</div><div class="ln">북한강로 강변길</div><div><i>3</i>어머니 · 식사</div><div class="ln">한강 뷰 코스 요리</div></div>
+<div class="box warn"><h4>떠나기 전에</h4><ul><li>모도리 영업 · 예약<br>(2023년 정보)</li><li>수종사 도보 15분<br>부모님 컨디션</li><li>카페 영업시간</li><li>주차 · 일요일 정체</li></ul></div>
+<div class="box bring"><div class="lab" style="margin-bottom:12px">챙길 것</div><ul><li>두꺼운 겉옷 · 장갑</li><li>편한 운동화</li><li>부모님 상비약</li></ul></div></div></div>
+<div class="foot"><span>서두르지 않아도 되는 하루였으면 합니다 · 시간은 예상, 운영 정보는 검색 자료 기준</span><span>1 / 3</span></div></div><div class="page" id="p2"><div class="mini"><div class="ey">북한강 가족 나들이 · 2 / 3</div><h2>오늘의 발걸음</h2><p>산사에서 시작해 강물이 만나는 곳에서 마무리합니다</p></div><div class="stops"><div class="stop"><div class="t">10:00<small>자차</small></div><div><h3>집 출발</h3><p class="tag">창밖으로 강이 보이기 시작하면 여행이 시작됩니다</p><ul><li>구리에서 남양주 조안면 방향</li><li class="q">소요시간 내비 확인 · 일요일 오전 정체 대비</li></ul></div></div><div class="stop"><div class="t">10:40<small>약 1시간 10분</small></div><div><h3>수종사</h3><p class="tag">운길산 중턱에서 북한강을 한눈에 담습니다</p><ul><li>2026년 관람료 폐지 안내 · 무료</li><li class="q">주차장에서 절까지 도보 약 15분 · 오르막 대비</li></ul></div></div><div class="stop"><div class="t">12:00<small>약 40분</small></div><div><h3>물의 정원</h3><p class="tag">강가를 따라 천천히 걷는 짧은 산책</p><ul><li>남양주 조안면 북한강로 398</li><li class="q">주말 주차장 협소 안내 · 이용료 확인</li></ul></div></div><div class="stop"><div class="t">13:00<small>약 1시간 30분</small></div><div><h3>모도리재패니스다이닝</h3><p class="tag">강을 바라보며 차려지는 정갈한 코스</p><ul><li>한강 뷰 일식 코스 · 6만 원대 (2023년 기사)</li><li class="q">현재 영업 · 가격 · 예약 확인 필수</li><li>대안 · 햇빛촌 한옥 한정식 / 담소 한정식(10~21시)</li></ul></div></div><div class="stop"><div class="t">14:40<small>약 1시간 10분</small></div><div><h3>카페 로이테</h3><p class="tag">북한강을 마주하고 쉬어 가는 오후</p><ul><li>남양주 북한강로 866</li><li>대안 · 카페 발랑솔 (화도읍 북한강로 1190)</li><li class="q">영업시간 확인</li></ul></div></div><div class="stop"><div class="t">16:20<small>약 50분</small></div><div><h3>두물머리</h3><p class="tag">남한강과 북한강이 만나는 곳에서 해를 배웅합니다</p><ul><li>양평 양서면 두물머리길 145 · 상시 개방</li><li class="q">주차 요금 확인 · 해 지면 바로 귀가</li></ul></div></div><div class="stop"><div class="t">17:10<small></small></div><div><h3>귀가 출발</h3><p class="tag">오늘의 강물 소리를 싣고 돌아옵니다</p><ul><li>저녁 전 구리 도착 예상</li></ul></div></div></div><div class="pg">2 / 3</div></div><div class="page" id="p3"><div class="mini"><div class="ey">북한강 가족 나들이 · 3 / 3</div><h2>마음 놓고 떠나는 준비</h2><p>풍경은 무료로, 한 끼는 정성껏</p></div>
+<div class="sec"><div class="lab">예산</div><table>
+<tr><th>항목</th><th>요금</th><th style="text-align:right">4인</th></tr>
+<tr><td>수종사</td><td>무료 안내</td><td class="n">0</td></tr>
+<tr><td>물의 정원 · 두물머리</td><td>확인 필요</td><td class="n">현장 확인</td></tr>
+<tr><td>점심 · 모도리 코스</td><td>6만 원대 (2023)</td><td class="n">24만 원대</td></tr>
+<tr><td>카페 · 로이테</td><td>메뉴판 확인</td><td class="n">현장 확인</td></tr>
+<tr class="sum"><td colspan="2">점심 기준 약</td><td class="n">24만 원대~</td></tr>
+</table><p style="font-size:19px;color:#8A8577;margin-top:12px">한정식으로 바꾸면 비용이 달라집니다 · 주차 · 주유 · 카페 별도</p></div>
+<div class="sec cols"><div><div class="lab">미리 할 일</div><ul class="ck">
+<li>모도리 예약 전화<small>영업 · 가격 · 창가 자리</small></li>
+<li>내비 시간 확인<small>집 → 수종사 → 두물머리 → 집</small></li>
+<li>카페 영업시간<small>로이테 · 발랑솔</small></li>
+<li>날씨 확인<small>강바람 · 체감온도</small></li></ul></div>
+<div><div class="lab">챙길 것</div><ul class="ck">
+<li>두꺼운 겉옷 · 장갑<small>강바람 대비</small></li><li>편한 운동화<small>수종사 오르막</small></li><li>부모님 상비약</li><li>보조배터리</li></ul></div></div>
+<div class="sec"><div class="plan"><b>이럴 땐 이렇게</b>
+■ 모도리가 영업하지 않으면 · 햇빛촌 또는 담소 한정식으로<br>
+■ 수종사 오르막이 힘드시면 · 물의 정원 산책을 길게<br>
+■ 길이 많이 막히면 · 카페 시간을 줄이고 두물머리로 바로<br>
+■ 해가 빨리 지면 · 두물머리는 차에서 잠깐 보고 귀가</div></div>
+<div class="foot"><span>서두르지 않아도 되는 하루였으면 합니다 · 시간은 예상, 운영 정보는 검색 자료 기준</span><span>3 / 3</span></div></div></body></html>
